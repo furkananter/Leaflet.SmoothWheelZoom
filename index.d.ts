@@ -2,11 +2,22 @@ import * as L from "leaflet";
 
 declare module "leaflet" {
   interface MapOptions {
-    smoothWheelZoom?: boolean | string;
+    /**
+     * Smooth wheel / trackpad zoom. `'center'` zooms to the center of the view
+     * instead of the pointer. Enabling it turns `scrollWheelZoom` off. Default `true`.
+     */
+    smoothWheelZoom?: boolean | "center";
+    /** Zoom speed multiplier. Default `1`. */
     smoothSensitivity?: number;
+    /** Approximate settle time in milliseconds after one wheel notch. Default `250`. */
+    smoothZoomDuration?: number;
   }
 
   interface Map {
-    SmoothWheelZoom: Handler;
+    smoothWheelZoom: Handler;
+  }
+
+  namespace Map {
+    class SmoothWheelZoom extends Handler {}
   }
 }

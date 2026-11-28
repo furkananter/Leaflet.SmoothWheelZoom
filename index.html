@@ -1,7 +1,8 @@
+<!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.6.0/leaflet.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.6.0/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="./SmoothWheelZoom.js"></script>
     <title>smooth zoom demo</title>
 </head>
@@ -43,12 +44,11 @@
 
 <script>
     var mymap = L.map('mapid', {
-        scrollWheelZoom: false,
         smoothWheelZoom: true,
         smoothSensitivity: 1,
+        zoomSnap: 0
 
     }).setView([51.505, -0.09], 13);
-    mymap.scrollWheelZoom = true;
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
